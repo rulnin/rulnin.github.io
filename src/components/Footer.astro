@@ -1,0 +1,5 @@
+---
+import { profile } from '../data/profile';
+import { ArrowUpRight, CodeXml } from '@lucide/astro';
+---
+    <footer class="container footer"><span>© {new Date().getFullYear()} {profile.name}</span><span>Built with care. Built with Astro.</span><a href={profile.github}><CodeXml size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" /></a></footer>

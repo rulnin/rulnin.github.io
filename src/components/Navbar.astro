@@ -1,0 +1,28 @@
+---
+import { ArrowUpRight, Database, Menu, ChevronUp } from '@lucide/astro';
+import { experience } from '../data/experience';
+import { profile } from '../data/profile';
+const links = [
+  { label: 'Projects', href: '/#projects' },
+  ...(experience.length ? [{ label: 'Experience', href: '/#experience' }] : []),
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+<header class="header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label={`${profile.name} home`}>
+      <Database size={22} aria-hidden="true" />
+      <span>fm<span class="accent">.</span></span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <div class="nav-links desktop-nav">
+      {links.map(link => <a href={link.href}>{link.label}{link.label === 'Contact' && <ArrowUpRight size={14} aria-hidden="true" />}</a>)}
+    </div>
+    <details class="mobile-nav">
+      <summary><Menu class="menu-open" size={18} aria-hidden="true" /><ChevronUp class="menu-close" size={18} aria-hidden="true" /> Menu</summary>
+      <div class="mobile-links">{links.map(link => <a href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>
+    </details>
+  </nav>
+</header>

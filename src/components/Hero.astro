@@ -1,0 +1,22 @@
+---
+import { profile } from '../data/profile';
+import { ArrowRight, ArrowUpRight, GitBranch } from '@lucide/astro';
+---
+<section class="container hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><p class="eyebrow"><span class="small-line"></span> {profile.name} · {profile.location}</p>
+      <h1 id="hero-title">{profile.title}</h1>
+      <p class="hero-intro">I build data pipelines that validate data before publishing and can be rerun safely after failures.</p>
+      <div class="hero-actions"><a class="button primary" href="#projects">View projects <ArrowRight size={18} aria-hidden="true" /></a>{profile.linkedin && <a class="button secondary" href={profile.linkedin}>Connect on LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>}{profile.resume && <a class="button secondary" href={profile.resume} download>Download resume</a>}</div>
+      <div class="hero-footnote"><span>Python & SQL</span><span>ETL / ELT</span><span>Data platforms</span></div>
+    </div>
+    <div class="system-panel" aria-label="Engineering focus: ingest, validate, transform, serve. Illustrative pipeline, not a live status monitor.">
+      <div class="panel-title"><span><span class="status-dot"></span> THE ENGINEERING APPROACH</span><span>01—04</span></div>
+      <div class="system-heading">Good data is a process<span class="accent">.</span></div>
+      <ol class="system-steps">
+        <li><span class="step-icon">01</span><div><strong>Ingest</strong><span>Keep the source. Track the lineage.</span></div><span class="step-code">RAW</span></li>
+        <li><span class="step-icon">02</span><div><strong>Validate</strong><span>Make quality rules explicit.</span></div><span class="step-code">TEST</span></li>
+        <li><span class="step-icon">03</span><div><strong>Transform</strong><span>Model data with a clear purpose.</span></div><span class="step-code">BUILD</span></li>
+        <li><span class="step-icon">04</span><div><strong>Serve</strong><span>Publish useful, queryable outputs.</span></div><span class="step-code">SQL</span></li>
+      </ol><div class="panel-footer"><GitBranch size={14} aria-hidden="true" /> Reproducible. Observable. Documented.</div>
+    </div>
+  </section>

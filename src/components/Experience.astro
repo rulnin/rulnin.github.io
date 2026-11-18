@@ -1,0 +1,13 @@
+---
+import { experience } from '../data/experience';
+const formatMonth = (value: string) => new Intl.DateTimeFormat('en', {
+  month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${value}-01T00:00:00Z`));
+---
+{experience.length > 0 && <section class="container section" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Selected experience</h2>
+  <div class="experience-list">{experience.map(role => <article class="experience-entry">
+    <div><h3>{role.title}</h3><p>{role.company}</p><p class="experience-dates"><time datetime={role.start}>{formatMonth(role.start)}</time> – {role.end ? <time datetime={role.end}>{formatMonth(role.end)}</time> : 'Present'}</p></div>
+    <ul>{role.responsibilities.map(item => <li>{item}</li>)}</ul>
+  </article>)}</div>
+</section>}

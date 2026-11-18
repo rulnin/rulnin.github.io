@@ -1,0 +1,36 @@
+{
+  "name": "rulnin-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:links": "python3 scripts/check_links.py",
+    "verify": "npm run test:profile && npm run check && npm run build && npm run check:links",
+    "test:browser": "playwright test",
+    "test:profile": "node --test scripts/profile.test.mjs",
+    "generate:social": "node scripts/generate-social.mjs",
+    "audit": "node scripts/audit.mjs",
+    "check:external": "python3 scripts/check_external_links.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.5",
+    "@lucide/astro": "^1.74.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.12",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "lighthouse": "^13.6.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,35 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../data/projects';
+import { ArrowLeft, ArrowUpRight, ArrowRight } from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const entries = await getProjects();
+  return entries.map((entry, i) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, next: entries[(i + 1) % entries.length] },
+  }));
+}
+interface Props { entry: CollectionEntry<'projects'>; next: CollectionEntry<'projects'>; }
+const { entry, next } = Astro.props;
+const p = entry.data;
+const { Content, headings } = await render(entry);
+const source = `${p.repository}/tree/${p.revision}`;
+---
+<BaseLayout title={`${p.title} — Fakhrul Mu'minin`} description={p.summary}>
+  <article class="container case-study">
+    <a class="text-link" href="/#projects"><ArrowLeft size={16} aria-hidden="true" /> All projects</a>
+    <header class="case-header">
+      <p class="eyebrow">PROJECT {p.number} / LOCAL PORTFOLIO IMPLEMENTATION</p>
+      <h1>{p.title}</h1><p>{p.summary}</p>
+      <ul class="tags" aria-label="Technologies">{p.tags.map(tag => <li>{tag}</li>)}</ul>
+      <a class="text-link" href={p.repository}>View repository <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <dl class="project-facts"><div><dt>Source data</dt><dd>{p.dataset}</dd></div><div><dt>Analytical outputs</dt><dd>{p.outputs}</dd></div></dl>
+      <p class="source-note">Source reviewed <time datetime={p.reviewed}>{p.reviewed}</time> · <a href={source}>Commit {p.revision.slice(0, 7)}</a></p>
+    </header>
+    <nav class="case-toc" aria-label="Case study sections"><h2>In this case study</h2><ul>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+    <div class="prose"><Content /></div>
+    <div class="case-end"><a class="button secondary" href="/#projects"><ArrowLeft size={16} aria-hidden="true" /> Back to selected work</a><a class="text-link" href={`/projects/${next.data.slug}/`}>Next: {next.data.title} <ArrowRight size={16} aria-hidden="true" /></a></div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+import { ArrowUpRight, Mail } from '@lucide/astro';
+---
+<section class="container contact section" id="contact" aria-labelledby="contact-title">
+  <div>
+    <h2 id="contact-title">Contact</h2>
+    <p>Get in touch about data engineering roles or projects.</p>
+    {profile.availability && <p>{profile.availability}</p>}
+  </div>
+  <div class="contact-links">
+    {profile.email && <a class="button primary" href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" /> Email me</a>}
+    {profile.linkedin && <a class={`button ${profile.email ? 'secondary' : 'primary'}`} href={profile.linkedin}>LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>}
+    <a class={`button ${profile.email || profile.linkedin ? 'secondary' : 'primary'}`} href={profile.github}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+    {profile.resume && <a class="button secondary" href={profile.resume} download>Download resume</a>}
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../data/projects';
+import Experience from '../components/Experience.astro';
+import { ShieldCheck, GitBranch, Activity } from '@lucide/astro';
+const projects = await getProjects();
+---
+<BaseLayout title="Fakhrul Mu'minin — Data Engineer" description="Explore Fakhrul Mu'minin’s data engineering portfolio: reliable batch pipelines, quality-gated analytics, and a local transportation lakehouse.">
+  <Hero />
+  <section class="container section" id="projects"><div class="section-heading"><div><h2>Selected projects</h2></div></div>
+    <div class="project-grid">{projects.map(project => <ProjectCard project={project.data} />)}</div>
+  </section>
+  <Experience />
+  <About />
+  <Skills />
+  <section class="container section" id="approach"><p class="eyebrow">ENGINEERING PRINCIPLES</p><h2>Built for the next run, too.</h2><div class="approach-grid">
+    <article><ShieldCheck size={25} aria-hidden="true" /><h3>Quality before publication</h3><p>The commerce pipeline validates candidate dbt models before atomically replacing the published reporting tables.</p></article>
+    <article><GitBranch size={25} aria-hidden="true" /><h3>Recovery by design</h3><p>Transactional ingestion checkpoints and month-scoped lakehouse overwrites make repeated runs an explicit design concern.</p></article>
+    <article><Activity size={25} aria-hidden="true" /><h3>Operations made visible</h3><p>Lakehouse metrics, Grafana dashboards, automated checks, and documented runbooks make the pipeline easier to inspect.</p></article>
+  </div></section>
+  <Contact />
+</BaseLayout>

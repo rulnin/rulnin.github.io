@@ -1,0 +1,17 @@
+---
+import { ArrowRight, CodeXml as Github, Check } from '@lucide/astro';
+import type { Project } from '../data/projects';
+interface Props { project: Project; }
+const { project: p } = Astro.props;
+---
+<article class="project-card">
+  <div class="project-diagram" aria-label={`${p.title} data flow`}>
+    <div class="diagram-top"><span>PIPELINE / {p.number}</span><span class="local-label">LOCAL IMPLEMENTATION</span></div>
+    <ol class="pipeline">{p.flow.map((step, index) => <li><span class="node-number">0{index + 1}</span><span>{step}</span></li>)}</ol>
+    <div class="diagram-bottom"><Check size={14} aria-hidden="true" /> {p.highlight}</div>
+  </div>
+  <div class="project-body"><p class="eyebrow">{p.category}</p><h3><a href={`/projects/${p.slug}/`}>{p.title}</a></h3><p>{p.summary}</p>
+    <ul class="tags" aria-label="Technologies">{p.tags.map(tag => <li>{tag}</li>)}</ul>
+    <div class="project-links"><a href={`/projects/${p.slug}/`}>Read case study <ArrowRight size={16} aria-hidden="true" /></a><a href={p.repository} aria-label={`${p.title} GitHub repository`}><Github size={18} aria-hidden="true" /> Source</a></div>
+  </div>
+</article>

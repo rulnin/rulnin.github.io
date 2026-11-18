@@ -1,0 +1,15 @@
+---
+import { profile } from '../data/profile';
+import { MapPin } from '@lucide/astro';
+---
+<section class="container section about-grid" id="about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">About me</h2>
+    <p class="location"><MapPin size={16} aria-hidden="true" /> Based in {profile.location}</p>
+  </div>
+  <div class="about-copy">
+    <p>I’m a data engineer with a background in information systems. Before building ETL pipelines at Jatis Mobile, I helped roll out a digital system for garment manufacturing and built SQL reports for the teams using it.</p>
+    <p>That work shaped what I look for in a pipeline: clear checks, reports people can rely on, and enough documentation for the next person to diagnose a failed run.</p>
+    <p>For my information systems thesis, I used R to forecast international tourist arrivals by air.</p>
+  </div>
+</section>

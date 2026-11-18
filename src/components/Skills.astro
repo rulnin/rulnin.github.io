@@ -1,0 +1,20 @@
+---
+import { skills } from '../data/skills';
+---
+<section class="container section" id="skills" aria-labelledby="skills-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SKILLS</p>
+      <h2 id="skills-title">The tools behind the work.</h2>
+    </div>
+    <p>Tools I’ve used in my roles and portfolio projects.</p>
+  </div>
+  <div class="skills-grid">
+    {skills.map(group => <article class="skill-group">
+      <h3>{group.category}</h3>
+      <ul class="skill-tools" aria-label={`${group.category} technologies`}>
+        {group.tools.map(tool => <li>{tool}</li>)}
+      </ul>
+    </article>)}
+  </div>
+</section>

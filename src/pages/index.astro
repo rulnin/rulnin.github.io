@@ -18,10 +18,10 @@ const projects = await getProjects();
   <Experience />
   <About />
   <Skills />
-  <section class="container section" id="approach"><p class="eyebrow">ENGINEERING PRINCIPLES</p><h2>Built for the next run, too.</h2><div class="approach-grid">
-    <article><ShieldCheck size={25} aria-hidden="true" /><h3>Quality before publication</h3><p>The commerce pipeline validates candidate dbt models before atomically replacing the published reporting tables.</p></article>
-    <article><GitBranch size={25} aria-hidden="true" /><h3>Recovery by design</h3><p>Transactional ingestion checkpoints and month-scoped lakehouse overwrites make repeated runs an explicit design concern.</p></article>
-    <article><Activity size={25} aria-hidden="true" /><h3>Operations made visible</h3><p>Lakehouse metrics, Grafana dashboards, automated checks, and documented runbooks make the pipeline easier to inspect.</p></article>
+  <section class="container section" id="approach"><p class="eyebrow">ENGINEERING PRINCIPLES</p><h2>How I build data pipelines</h2><div class="approach-grid">
+    <article><ShieldCheck size={25} aria-hidden="true" /><h3>Validate data before publishing</h3><p>I define what makes data fit for use and automate those checks. If a check fails, I keep the last validated data available while I investigate.</p></article>
+    <article><GitBranch size={25} aria-hidden="true" /><h3>Design for safe reruns</h3><p>I design pipelines so a retry or backfill won’t duplicate data. I keep the setup reproducible so the team can test changes and recover from failures consistently.</p></article>
+    <article><Activity size={25} aria-hidden="true" /><h3>Make pipelines easy to troubleshoot</h3><p>I use logs and metrics to make it clear what ran and where it failed. I document key decisions and recovery steps so the next person can maintain the pipeline with confidence.</p></article>
   </div></section>
   <Contact />
 </BaseLayout>
